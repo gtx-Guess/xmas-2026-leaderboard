@@ -1,0 +1,202 @@
+/* Santa's sleigh fly-by (Sleigh.tsx). Above the leaderboard (z 1), below the celebration (z 10). */
+
+.sleigh-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- The craft: linear glide across, gentle bob + tilt inside ---------- */
+
+.sleigh-flight {
+  position: absolute;
+  left: 0;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  will-change: transform;
+}
+.sleigh-flight.is-rtl {
+  animation-name: sleigh-rtl;
+}
+.sleigh-flight.is-ltr {
+  animation-name: sleigh-ltr;
+}
+@keyframes sleigh-rtl {
+  from {
+    transform: translate3d(100vw, 0, 0);
+  }
+  to {
+    transform: translate3d(-110%, 0, 0);
+  }
+}
+@keyframes sleigh-ltr {
+  from {
+    transform: translate3d(-110%, 0, 0);
+  }
+  to {
+    transform: translate3d(100vw, 0, 0);
+  }
+}
+
+.sleigh-bob {
+  animation: sleigh-bob 2.2s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes sleigh-bob {
+  from {
+    transform: translate3d(0, -14px, 0) rotate(-3.5deg);
+  }
+  to {
+    transform: translate3d(0, 14px, 0) rotate(0.5deg);
+  }
+}
+
+/* The art faces right; mirror it when flying right-to-left (the tilt mirrors with it). */
+.is-rtl .sleigh-craft {
+  transform: scaleX(-1);
+}
+
+.sleigh-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(255, 236, 170, 0.35)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+}
+
+/* Reindeer gallop: each deer rises and falls a little out of step, legs swing. */
+.sleigh-deer {
+  animation: sleigh-deer 0.9s ease-in-out infinite alternate;
+}
+@keyframes sleigh-deer {
+  from {
+    transform: translate(0, -4px);
+  }
+  to {
+    transform: translate(0, 4px);
+  }
+}
+.sleigh-leg path {
+  fill: none;
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sleigh-leg path + path {
+  stroke-width: 7.5;
+}
+.sleigh-leg {
+  transform-box: fill-box;
+  animation: sleigh-leg 0.45s ease-in-out infinite alternate;
+}
+.sleigh-leg-front {
+  transform-origin: 0 0;
+}
+.sleigh-leg-back {
+  transform-origin: 100% 0;
+}
+@keyframes sleigh-leg {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+.sleigh-nose-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sleigh-glow 0.7s ease-in-out infinite alternate;
+}
+@keyframes sleigh-glow {
+  from {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0.6;
+    transform: scale(1.25);
+  }
+}
+
+/* ---------- Sparkle trail: fixed in the sky, each pops as the sleigh passes, then drifts down ---------- */
+
+.sleigh-trail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+}
+.sleigh-sparkle {
+  position: absolute;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 230, 0.9) 0%, rgba(255, 236, 170, 0.35) 35%, transparent 68%);
+  animation: sleigh-sparkle 2.4s ease-out both;
+  will-change: transform, opacity;
+}
+.sleigh-sparkle::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  background: var(--snow);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+.sleigh-sparkle.is-gold::before {
+  background: #ffe08a;
+}
+/* Snow puffs: soft round flakes kicked up by the runners. */
+.sleigh-sparkle.is-puff {
+  background: radial-gradient(circle, rgba(246, 243, 236, 0.95) 0 30%, rgba(246, 243, 236, 0.35) 45%, transparent 70%);
+}
+.sleigh-sparkle.is-puff::before {
+  display: none;
+}
+@keyframes sleigh-sparkle {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.2) rotate(0);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1.15) rotate(25deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, calc(var(--drift) - 50%), 0) scale(0.35) rotate(160deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh-sky {
+    display: none;
+  }
+}
+
+/* ---------- "Turn on sleigh bells" hint (same pill as .tv-reconnecting, quieter, bottom-right) ---------- */
+
+.sleigh-unlock {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 38, 27, 0.88);
+  box-shadow: inset 0 0 0 2px var(--needle);
+  color: var(--frost);
+  font-weight: 800;
+  font-size: 16px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.sleigh-unlock-bell {
+  width: 18px;
+  height: 18px;
+  fill: var(--gold);
+}

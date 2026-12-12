@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+test-results
+playwright-report
+.DS_Store
+
+# Local settings (PARTY_NAME, ADMIN_PIN, ...): never commit
+.env
+.env.*
+!.env.example

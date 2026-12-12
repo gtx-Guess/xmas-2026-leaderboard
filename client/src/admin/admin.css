@@ -1,0 +1,708 @@
+/* Admin view: one-handed phone control panel. Mobile-first; capped width on bigger screens. */
+
+.adm {
+  --tabs-h: 64px;
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) + 24px);
+}
+
+.adm-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: rgba(8, 38, 27, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--needle);
+}
+.adm-title {
+  font-size: 1.7rem;
+  color: var(--gold);
+}
+.adm-reconnect {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--fir);
+  background: var(--gold);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  animation: adm-pulse 1.6s ease-in-out infinite;
+}
+@keyframes adm-pulse {
+  50% { opacity: 0.55; }
+}
+
+.adm-body {
+  padding: 16px;
+}
+.adm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.adm-card {
+  background: var(--fir);
+  border: 1px solid var(--needle);
+  border-radius: var(--radius-m);
+  padding: 16px;
+}
+.adm-wide {
+  width: 100%;
+}
+.adm-small {
+  padding: 0.55em 1em;
+  font-size: 0.95rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.adm-danger {
+  color: #ffb3b3;
+  box-shadow: inset 0 0 0 2px var(--cranberry-dark);
+}
+.adm-empty {
+  color: var(--frost);
+  text-align: center;
+  padding: 24px 8px;
+  margin: 0;
+}
+.adm-label {
+  display: block;
+  font-weight: 800;
+  color: var(--frost);
+  margin-bottom: 8px;
+}
+.adm-count {
+  margin: 0;
+  color: var(--frost);
+}
+
+/* Start game */
+.adm-start {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.adm-start .adm-label {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--snow);
+}
+
+/* Last winner shortcut */
+.adm-last {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.adm-last-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.adm-last-text .adm-row-meta {
+  white-space: normal;
+  line-height: 1.25;
+}
+
+/* Running game banner */
+.adm-now {
+  text-align: center;
+  padding: 18px 16px 16px;
+  border-radius: var(--radius-m);
+  background:
+    linear-gradient(180deg, rgba(179, 32, 47, 0.35), rgba(179, 32, 47, 0.12)),
+    var(--fir);
+  border: 2px solid var(--cranberry);
+}
+.adm-now-label {
+  margin: 0;
+  color: var(--frost);
+  font-weight: 800;
+}
+.adm-now-name {
+  font-size: 2.3rem;
+  color: var(--snow);
+  margin: 4px 0 6px;
+  overflow-wrap: anywhere;
+}
+.adm-now-hint {
+  margin: 0;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+/* Lists */
+.adm-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.adm-search {
+  position: sticky;
+  top: 62px;
+  z-index: 2;
+}
+.adm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.adm-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 8px 12px;
+  background: var(--fir);
+  border: 1px solid var(--needle);
+  border-radius: var(--radius-m);
+  color: var(--snow);
+  text-align: left;
+}
+.adm-row-tap {
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.1s, transform 0.08s;
+}
+.adm-row-tap:active {
+  background: var(--needle);
+  transform: scale(0.99);
+}
+.adm-row-tap:disabled {
+  opacity: 0.6;
+}
+.adm-row .ornament {
+  margin-top: -4px;
+}
+.adm-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.adm-row-name {
+  font-weight: 800;
+  font-size: 1.1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.adm-row-text .adm-row-name {
+  flex: none;
+}
+.adm-row-meta {
+  color: var(--frost);
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-row-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.adm-row-actions .adm-small {
+  padding: 0.5em 0.8em;
+}
+/* Long names wrap instead of truncating where buttons share the row */
+.adm-players .adm-row-name,
+.adm-game .adm-row-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.adm-game .adm-row-meta {
+  white-space: normal;
+  line-height: 1.3;
+}
+.adm-nowrap {
+  white-space: nowrap;
+}
+.adm-winner {
+  color: var(--gold);
+  font-weight: 800;
+}
+.adm-game {
+  min-height: 64px;
+  padding: 10px 12px 10px 16px;
+}
+.adm-game-cancelled .adm-row-name,
+.adm-game-cancelled .adm-row-meta {
+  opacity: 0.6;
+}
+
+/* Bottom tabs: thumb zone */
+.adm-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(8, 38, 27, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--needle);
+}
+.adm-tab {
+  appearance: none;
+  flex: 1;
+  max-width: 180px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--frost);
+  font-weight: 800;
+  font-size: 1.02rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.adm-tab.is-active {
+  background: var(--needle);
+  color: var(--snow);
+  box-shadow: inset 0 -3px 0 var(--gold);
+}
+.adm-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cranberry);
+  box-shadow: 0 0 0 3px rgba(179, 32, 47, 0.35);
+  animation: adm-pulse 1.4s ease-in-out infinite;
+}
+
+/* Toast: top of screen so it never covers sheet buttons; above any sheet */
+.adm-toast {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 12px);
+  transform: translateX(-50%);
+  z-index: 40;
+  width: min(92vw, 520px);
+  padding: 12px 16px;
+  border-radius: var(--radius-m);
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  animation: adm-toast-in 0.18s ease-out;
+}
+.adm-toast-ok {
+  background: var(--snow);
+  color: var(--fir);
+}
+.adm-toast-error {
+  background: var(--cranberry);
+  color: var(--snow);
+}
+@keyframes adm-toast-in {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+}
+
+/* Bottom sheet confirms */
+.adm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(3, 15, 10, 0.7);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: adm-fade 0.15s ease-out;
+}
+/* Sheets with a text field sit at the top so the phone keyboard never covers them */
+.adm-backdrop-top {
+  align-items: flex-start;
+}
+.adm-backdrop-top .adm-sheet {
+  border-radius: 0 0 22px 22px;
+  border: 1px solid var(--needle);
+  border-top: 0;
+  padding-top: calc(22px + env(safe-area-inset-top));
+  padding-bottom: 18px;
+  animation-name: adm-drop;
+}
+@keyframes adm-drop {
+  from { translate: 0 -40px; }
+}
+@keyframes adm-fade {
+  from { opacity: 0; }
+}
+.adm-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
+  background: var(--pine);
+  border: 1px solid var(--needle);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+  animation: adm-rise 0.2s ease-out;
+}
+@keyframes adm-rise {
+  from { translate: 0 40px; }
+}
+.adm-sheet-title {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.adm-sheet-body {
+  margin: 0;
+  color: var(--frost);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+.adm-sheet-body strong {
+  color: var(--snow);
+}
+.adm-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.adm-sheet-actions .btn {
+  width: 100%;
+  min-height: 54px;
+}
+.adm-sheet form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.adm-sheet-scroll {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+.adm-sheet-scroll .adm-search {
+  top: 0;
+}
+.adm-confirm-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* PIN screen */
+.adm-pin {
+  min-height: 100dvh;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 18vh 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.adm-pin-title {
+  font-size: 2.8rem;
+  color: var(--gold);
+}
+.adm-pin-sub {
+  margin: 0 0 14px;
+  color: var(--frost);
+  line-height: 1.4;
+}
+.adm-pin-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.adm-pin-form .error-text {
+  margin: 0;
+}
+.adm-pin-input {
+  text-align: center;
+  font-size: 1.8rem;
+  letter-spacing: 0.4em;
+  padding: 0.5em;
+}
+.adm-pin-input::placeholder {
+  letter-spacing: normal;
+  font-size: 1.1rem;
+  color: var(--frost);
+}
+
+/* Manual win adjustment: − 2 wins + under each player's name */
+.adm-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.adm-step {
+  appearance: none;
+  min-width: 52px;
+  height: 40px;
+  padding: 0 10px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  font-variant-numeric: tabular-nums;
+}
+.adm-step:active {
+  background: var(--gold);
+  color: var(--fir);
+}
+.adm-step:disabled {
+  border-color: var(--needle);
+  color: var(--needle);
+  cursor: default;
+}
+.adm-step-count {
+  min-width: 4.2em;
+  text-align: center;
+}
+
+/* Players tab rows: name + Rename/Remove on top, win stepper on its own line below. */
+.adm-players .adm-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'photo name actions'
+    'photo title title'
+    'photo stepper stepper';
+  column-gap: 12px;
+  row-gap: 6px;
+  align-items: center;
+}
+.adm-players .adm-row > .ornament {
+  grid-area: photo;
+}
+.adm-players .adm-row-text {
+  grid-area: name;
+}
+.adm-players .adm-stepper {
+  grid-area: stepper;
+  margin-top: 0;
+}
+.adm-players .adm-row-actions {
+  grid-area: actions;
+}
+.adm-players .adm-step-count {
+  min-width: 3.6em;
+}
+
+/* Placing 2nd and 3rd: progress bar above the picker */
+.adm-podium-bar {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-m);
+  background: var(--fir);
+}
+.adm-podium-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.adm-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--fir);
+}
+.adm-chip-gold { background: var(--gold); }
+.adm-chip-silver { background: var(--silver); }
+.adm-chip-bronze { background: var(--bronze); }
+.adm-podium-prompt {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+.adm-podium-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Results review sheet */
+.adm-review {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.adm-review li {
+  display: grid;
+  grid-template-columns: auto 2.6em 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.adm-review-place {
+  font-weight: 900;
+  color: var(--frost);
+}
+.adm-review-points {
+  font-weight: 900;
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+/* Test tools card on the Game tab */
+.adm-test {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+  border-style: dashed;
+}
+.adm-test-title {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+.adm-test-hint {
+  margin: 0;
+  color: var(--frost);
+  font-size: 0.95rem;
+}
+.adm-test-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.adm-test-actions .btn {
+  padding-inline: 0.6em;
+}
+.adm-test-actions .btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* "End game & pick results" under the Now playing banner */
+.adm-end-game {
+  font-size: 1.15rem;
+  padding-block: 16px;
+}
+
+/* Last results card: replay + undo on their own row */
+.adm-last-actions {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+/* Results slots: 1st / 2nd / 3rd */
+.adm-podium-slots {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.adm-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px dashed rgba(169, 194, 182, 0.35);
+  color: var(--frost);
+  font-weight: 800;
+}
+.adm-slot-place {
+  min-width: 2.4em;
+  font-weight: 900;
+}
+.adm-slot-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.adm-slot.is-filled {
+  border-style: solid;
+  color: var(--fir);
+}
+.adm-slot-gold.is-filled { background: var(--gold); border-color: var(--gold); }
+.adm-slot-silver.is-filled { background: var(--silver); border-color: var(--silver); }
+.adm-slot-bronze.is-filled { background: var(--bronze); border-color: var(--bronze); }
+.adm-podium-actions .btn-gold {
+  flex: 1;
+}
+
+/* Festive title under each name in Players (fades in when titles change) */
+.adm-row-title {
+  display: block;
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: adm-title-in 0.8s ease both;
+}
+@keyframes adm-title-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.adm-players .adm-row-title {
+  grid-area: title;
+  margin-top: -4px;
+}
+
+/* End of the night card */
+.adm-finale {
+  display: grid;
+  gap: 8px;
+  border: 2px solid rgba(226, 182, 74, 0.45);
+}
+.adm-finale.is-on {
+  border-color: var(--gold);
+  background:
+    linear-gradient(180deg, rgba(226, 182, 74, 0.18), rgba(226, 182, 74, 0.04)),
+    var(--fir);
+}
+.adm-finale .adm-test-hint {
+  margin: 0;
+}

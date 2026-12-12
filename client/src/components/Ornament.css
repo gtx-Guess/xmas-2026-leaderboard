@@ -1,0 +1,52 @@
+.ornament {
+  --ring: var(--cranberry);
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  flex: none;
+}
+.ornament-gold { --ring: var(--gold); }
+.ornament-silver { --ring: var(--silver); }
+.ornament-bronze { --ring: var(--bronze); }
+
+.ornament-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  border: var(--ring-w, 4px) solid var(--ring);
+  background: var(--fir);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.ornament-cap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 26%;
+  height: 16%;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #8a6a1f, var(--gold) 40%, #fff1c2 55%, var(--gold) 70%, #8a6a1f);
+  z-index: 1;
+}
+.ornament-silver .ornament-cap,
+.ornament-plain .ornament-cap {
+  background: linear-gradient(90deg, #6f7a80, var(--silver) 40%, #ffffff 55%, var(--silver) 70%, #6f7a80);
+}
+.ornament-bronze .ornament-cap {
+  background: linear-gradient(90deg, #6e3f1c, var(--bronze) 40%, #f3c29c 55%, var(--bronze) 70%, #6e3f1c);
+}
+.ornament-cap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -55%;
+  width: 40%;
+  height: 70%;
+  transform: translateX(-50%);
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  color: rgba(246, 243, 236, 0.6);
+}
