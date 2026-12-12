@@ -77,6 +77,8 @@ test('the whole celebration fits on a short landscape screen', async ({ page, br
   );
   await page.setViewportSize({ width: 1280, height: 650 });
   await page.goto('/tv?celebrate=8');
+  // Wait until the TV is connected (it shows the board), or it can miss the winner event on a slow machine.
+  await expect(page.locator('.tv-row').first()).toBeVisible();
   const game = await admin.startGame('Landscape fit');
   const login = await request.post('/api/admin/login', { data: { pin: '2204' } });
   const { token } = await login.json();
@@ -103,6 +105,8 @@ test('a lone runner-up keeps their name and place on one line', async ({ page, b
   const [a, b] = await Promise.all(['Lone First Liz', 'Sona'].map((n, i) => joinPlayer(request, `${n} ${Date.now() % 1000}`, photos[i])));
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/tv?celebrate=8');
+  // Wait until the TV is connected (it shows the board), or it can miss the winner event on a slow machine.
+  await expect(page.locator('.tv-row').first()).toBeVisible();
   const game = await admin.startGame('Two places');
   const { token } = await (await request.post('/api/admin/login', { data: { pin: '2204' } })).json();
   await request.post(`/api/admin/games/${game.id}/winner`, { headers: { Authorization: `Bearer ${token}` }, data: { playerIds: [a.id, b.id] } });
