@@ -93,3 +93,24 @@ test('the whole celebration fits on a short landscape screen', async ({ page, br
     expect(box.y + box.height, `${sel} bottom`).toBeLessThanOrEqual(650);
   }
 });
+
+// BUG: with only 1st and 2nd place, the runner-up's column collapsed: "Sona" wrapped to "Son / a" and
+// "2nd · +100" broke over two lines. Fix: the runner-up row takes the full width.
+test('a lone runner-up keeps their name and place on one line', async ({ page, browser, request }) => {
+  const admin = await adminClient(request);
+  await admin.cancelRunning();
+  const photos = await makePhotos(browser, 2);
+  const [a, b] = await Promise.all(['Lone First Liz', 'Sona'].map((n, i) => joinPlayer(request, `${n} ${Date.now() % 1000}`, photos[i])));
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/tv?celebrate=8');
+  const game = await admin.startGame('Two places');
+  const { token } = await (await request.post('/api/admin/login', { data: { pin: '2204' } })).json();
+  await request.post(`/api/admin/games/${game.id}/winner`, { headers: { Authorization: `Bearer ${token}` }, data: { playerIds: [a.id, b.id] } });
+  const runnerUp = page.locator('.tv-celebrate-others li');
+  await expect(runnerUp).toHaveCount(1);
+  await page.waitForTimeout(1500);
+  for (const sel of ['.tv-celebrate-other-name', '.tv-celebrate-other-points']) {
+    const box = (await runnerUp.locator(sel).boundingBox())!;
+    expect(box.height, `${sel} fits on one line`).toBeLessThan(45);
+  }
+});

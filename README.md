@@ -1,6 +1,12 @@
 # Christmas Party Leaderboard
 
+[![Tests](https://github.com/gtx-Guess/xmas-2026-leaderboard/actions/workflows/ci.yml/badge.svg)](https://github.com/gtx-Guess/xmas-2026-leaderboard/actions/workflows/ci.yml)
+
 A live leaderboard for a family Christmas party, run from a TV and a phone.
+
+<p align="center">
+  <img src="docs/screenshots/tv-board.jpg" alt="The TV during a game: the Now playing banner, the current top 3 as photo ornaments, and the leaderboard with titles and points" width="420">
+</p>
 
 - **Guests** scan a QR code, take a selfie, decorate it with stickers, add their name and get a festive title ("Eggnog Enthusiast", "Naughty List Auditor"…).
 - **The TV** shows everyone as a photo ornament on a live, auto-scrolling leaderboard, with snowfall, a game-in-progress podium, a confetti celebration for each game's winners, and Santa's sleigh flying past now and then (with real sleigh bells).
@@ -18,6 +24,18 @@ Built for one party on Dec 24, 2026 (see `PRD.md` for the original brief and `pr
 4. On your phone, open `/admin` and enter the PIN. Start a game ("Ugly sweater contest"). The TV shows a "Now playing" banner with the current top 3.
 5. When it's over, press **End game & pick results**, tap who came 1st (and optionally 2nd and 3rd), then **Show results on TV**. The TV plays a 10-second podium celebration.
 6. At the end of the night, press **Show final standings on TV**: a "Tonight's champions" podium of the overall top 3 that stays up until you close it.
+
+## Screenshots
+
+| Winner celebration on the TV | End-of-night finale |
+| --- | --- |
+| <img src="docs/screenshots/tv-celebration.jpg" alt="Confetti celebration: the winner's ornament, name and points, with 2nd place underneath"> | <img src="docs/screenshots/tv-finale.jpg" alt="Tonight's champions: the overall top 3 on gold, silver and bronze plinths, with a tie sharing 3rd place"> |
+
+| Guest: stickers | Guest: you're in | Host: pick results | Host: players |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/phone-stickers.jpg" alt="Sticker editor: a selfie with a Santa hat, sunglasses and holly" width="200"> | <img src="docs/screenshots/phone-youre-in.jpg" alt="You're in screen with the guest's ornament, title, place and points" width="200"> | <img src="docs/screenshots/admin-results.jpg" alt="Admin results picker with 1st and 2nd place filled in" width="200"> | <img src="docs/screenshots/admin-players.jpg" alt="Admin players list with titles, rename and remove, and plus or minus 50 points" width="200"> |
+
+(Demo data: the faces are drawn placeholders, not real guests.)
 
 ## Features
 

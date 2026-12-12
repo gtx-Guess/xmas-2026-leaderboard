@@ -36,3 +36,4 @@
 - Shuffle titles feedback: admin Players tab shows each player's title; the toast says how many got new titles and that the top 3 keep their special ones (live board was all top 3, so a shuffle changed nothing visible).
 - Wrapup: README rewritten for people who might fork it (how a night goes, features, Make it yours, credits); added CLAUDE.md.
 - End-of-night finale: admin "End of the night" card -> "Show final standings on TV" (POST /api/admin/finale; state.finale, in memory). TV shows "Tonight's champions" podium (2nd/1st/3rd plinths, staged reveal, confetti), tied players share a step, stays until "Back to the leaderboard" or a new game starts; survives TV reload. Fits portrait and landscape.
+- README screenshots (docs/screenshots, demo data, generic heading) + GitHub Actions CI (typecheck, server tests, Playwright) with a badge. Fixed: a lone runner-up column collapsed in the celebration ("Son / a"); regression test added.

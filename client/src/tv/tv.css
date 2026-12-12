@@ -617,6 +617,8 @@
 .tv-celebrate-others {
   display: flex;
   justify-content: center;
+  /* Full width so each runner-up's 46% is of the row, not of a shrink-wrapped box (one runner-up collapsed). */
+  width: 100%;
   gap: clamp(18px, 5vw, 44px);
   margin: clamp(14px, 2.4vh, 28px) 0 0;
   padding: 0;
@@ -646,6 +648,7 @@
   overflow-wrap: anywhere;
 }
 .tv-celebrate-other-points {
+  white-space: nowrap;
   font-weight: 900;
   font-size: clamp(20px, 3.4vw, 28px);
   color: var(--gold);
