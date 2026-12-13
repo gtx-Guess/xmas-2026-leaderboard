@@ -42,6 +42,7 @@ Built for one party on Dec 24, 2026 (see `PRD.md` for the original brief and `pr
 - **Points:** a lone winner gets 100. With 2nd and 3rd place it's 150 / 100 / 50. The host can also add or take away points in steps of 50.
 - **Titles:** every guest gets a unique random title when they join, reshuffled every 10 minutes. The top 3 get special ones ("Head Elf", "Reindeer Royalty", "Bronze Bauble Baron").
 - **Mistakes are fixable:** undo the last results, set results later from History, rename or remove players, cancel a game.
+- **End-of-night finale:** a "Tonight's champions" podium of the overall top 3 (ties share a step) that stays on the TV until the host closes it.
 - **Test tools** in admin: fly Santa now, preview a celebration, shuffle titles, replay a game's real results.
 - **Live everywhere:** the TV, the admin phone and every guest's "You're in!" screen update instantly over WebSockets, and reconnect on their own.
 - **Fits any screen:** the TV view is designed for a tall window (half of a TV) but also works full screen and on a laptop.
@@ -88,6 +89,8 @@ npm run typecheck
 npm test             # server unit and API tests (Vitest + supertest)
 npm run e2e          # Playwright: builds the app, runs it on a temp database, drives the TV, phone and admin
 ```
+
+GitHub Actions runs all three on every push (`.github/workflows/ci.yml`).
 
 ## Make it yours
 
